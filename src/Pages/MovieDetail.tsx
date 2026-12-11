@@ -21,14 +21,8 @@ function MovieDetail() {
 
   useEffect(() => {
     async function fetchMovie() {
-      const apiKey = process.env.REACT_APP_API_KEY;
-      if (!apiKey) {
-        console.error("Missing REACT_APP_API_KEY in .env.local");
-        return;
-      }
-
       const response = await fetch(
-        `https://api.themoviedb.org/3/movie/${params.id}?api_key=${encodeURIComponent(apiKey)}`,
+        `https://api.themoviedb.org/3/movie/${params.id}?api_key=b80d59c33d6d57ed9c7e3713f91c188a`,
       );
       const json = await response.json();
       setMovie(json);
@@ -53,7 +47,7 @@ function MovieDetail() {
         />
 
         <div className="flex flex-col justify-between md:p-8 leading-normal">
-          <h5 className="mb-4 text-1xl font-serif ">{movie?.overview}</h5>
+          <h5 className="mb-4 text-3xl font-light ">{movie?.overview}</h5>
 
           {movie?.genres ? (
             <p className="mb-6 text-lg text-gray-600">

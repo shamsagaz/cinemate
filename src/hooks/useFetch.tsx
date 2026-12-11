@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-export const useFetch = ({apiPath, queryTerm=""}: { apiPath: string; queryTerm?: string }) => {
+export const useFetch = ({apiPath, queryTerm=""}: { apiPath: string; queryTerm?: string | null }) => {
     const [data, setData] = useState([]);
     const url = `https://api.themoviedb.org/3/${apiPath}?api_key=${process.env.REACT_APP_API_KEY}&query=${queryTerm}`
 
@@ -8,6 +8,7 @@ export const useFetch = ({apiPath, queryTerm=""}: { apiPath: string; queryTerm?:
         async function fetchMovies(){
           const response = await fetch(url);        
           const json = await response.json();
+          console.log("API DATA:", json);
                  setData(json.results);
             }
         fetchMovies();
